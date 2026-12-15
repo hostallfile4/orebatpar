@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent Prompts — Sahon</title><style>body{font-family:system-ui,sans-serif;background:#fff;color:#111;max-width:900px;margin:0 auto;padding:20px}h1{font-size:22px}h2{font-size:17px;border-bottom:2px solid #0b2a5b;padding-bottom:6px;margin-top:32px}.card{border:1px solid #ddd;padding:14px;margin:14px 0}button{background:#0b2a5b;color:#fff;border:0;padding:8px 16px;cursor:pointer;font-size:14px}pre{white-space:pre-wrap;word-wrap:break-word;background:#f7f7f7;padding:12px;font-size:13px;max-height:400px;overflow:auto}.ok{color:#0a7a2f;font-size:13px;margin-left:8px}</style></head><body><h1>Agent Prompts</h1><p>Category অনুযায়ী সাজানো। Copy বাটনে চাপ দিলে পুরা প্রম্পট copy হবে।</p>
+<h2>Z Evo Admin UI</h2>
+<div class="card"><strong>Admin UI rules — subtitle নিষেধ, canonical view</strong><br><br><button onclick="cp(1)">Copy</button><span class="ok" id="ok1"></span><pre id="t1"># Z Evo Admin UI Rules — Agent Update (2026-12-15)
+
+Syllabus-এ এই নিয়মগুলো লিখে রাখো। এই প্রজেক্টের admin-এ সবসময় প্রযোজ্য।
+
+## ১. Subtitle / ব্যাখ্যামূলক লেখা নিষেধ
+
+- Page title, card header, form field-এর নিচে কোনো subtitle,
+  helper text, ব্যাখ্যামূলক বাক্য বসানো যাবে না।
+  উদাহরণ (Removal Settings পেজে এখন আছে, তুলে দিতে হবে):
+  &quot;Local PHP runs first. When it fails or removes less than 60%...&quot;
+  ধরনের নীল বাক্স/অনুচ্ছেদ admin-এ থাকবে না।
+- File path, endpoint, API route (`POST /api/...` ধরনের লেখা),
+  free-plan সীমা, technical note — কোনোটাই admin UI-তে দেখানো যাবে না।
+- সাধারণ মানুষ (দোকানদার) admin ব্যবহার করে; technical লেখা দেখলে
+  ভয় পায়, দেখতেও খারাপ লাগে।
+- Label শুধু নাম: &quot;Name&quot;, &quot;Base URL&quot;, &quot;API Key&quot; — নিচে ব্যাখ্যা না।
+  Placeholder-এ উদাহরণ চলতে পারে, field-এর নিচে বাক্য না।
+
+## ২. Existing canonical view-ই মাপকাঠি
+
+- নতুন পেজ/ফর্ম বানানোর আগে admin-এর existing পেজগুলো দেখো:
+  একই card, একই header, একই button style, একই form alignment।
+- Template-এর existing canonical view ঠিক রেখে update করো —
+  নিজের মতো নতুন design, নতুন spacing, নতুন রঙ বসানো যাবে না।
+- Alignment না মিললে responsive design ভেঙে যায়। Desktop আর
+  mobile দুইটাতেই existing পেজের মতো ভাঙবে কিনা যাচাই করো।
+
+## ৩. প্রতিটি উপাদান existing pattern অনুযায়ী
+
+- **Button:** existing পেজের primary/secondary button-এর style,
+  আকার, অবস্থান হুবহু। Header-এ action button থাকলে এক লাইনে,
+  ডানদিকে — existing পেজ যেভাবে করে।
+- **Form:** label উপরে, field নিচে, দুই column হলে existing
+  grid অনুযায়ী। Required চিহ্ন existing নিয়মে।
+- **Header:** page title বামে, action ডানে — subtitle ছাড়া।
+- **Popup/modal:** existing modal pattern; নতুন ধরনের popup বানানো
+  যাবে না। ভিতরে technical লেখা না, শুধু দরকারি কথা।
+- **Table:** existing table header style, empty state-এ এক লাইন
+  সাধারণ কথা (&quot;No provider rows yet&quot; চলবে, technical ব্যাখ্যা না)।
+- **Toggle/badge:** existing component; নিজের বানানো switch না।
+
+## ৪. যাচাই (প্রমাণ)
+
+- Removal Settings পেজ থেকে subtitle বাক্স তুলে screenshot।
+- Add Provider ফর্মে field-এর নিচের ব্যাখ্যা লাইন তুলে screenshot।
+- নতুন পেজের পাশে existing পেজের screenshot — alignment মিল
+  দেখাও।
+- Mobile width-এ পেজ ভাঙে না — screenshot।
+- Syllabus-এ এই নিয়ম লেখা হয়েছে — file:line দেখাও।
+</pre></div>
+<h2>Z Evo Image / Metadata</h2>
+<div class="card"><strong>Image metadata v2 — library/product, Zombie XMP সই</strong><br><br><button onclick="cp(2)">Copy</button><span class="ok" id="ok2"></span><pre id="t2"># Z Evo Image Metadata v2 — Agent Prompt (2026-12-15)
+
+Copy-paste prompt for the local agent. আগের removal/metadata/SEO prompt page-এর বদলে এইটা — কারণ এইটা আসল table ধরে লেখা।
+ভিত্তি: 2026-12-13-এর project copy-তে দেখা schema। **কাজ শুরুর আগে agent বর্তমান code-এ মিলিয়ে নেবে** — copy পুরনো হতে পারে, মিল না থাকলে থামবে আর report দেবে, নিজে ধরে নেবে না।
+
+---
+
+## যা ইতিমধ্যে আছে (নতুন করে বানাবে না)
+
+`media_items` টেবিলে আছে: `path` (unique), `original_name`, `mime`, `size`, `width`, `height`, `hash` (SHA-256, `MediaStoreService`-এ `hash_file(&#x27;sha256&#x27;, ...)`), `watermarked`, `original_path`, `uploaded_by`, `title`, `alt_text`, `caption`, `description`, `source`, `category_id`, background-removal field (`bg_removed`, `bg_removed_percent`, `bg_route`)।
+
+`productimages` টেবিলে আছে শুধু: `id`, `image`, `product_id`। **এখানেই আসল ফাঁক** — media library-র সাথে কোনো যোগ নেই, alt নেই, order নেই।
+
+`seo_meta_tags` টেবিল আছে (`meta_title`, `meta_description`, `canonical_url`, `og_image`)। নতুন SEO টেবিল বানাবে না; আগের SeoResolver থাকলে সেটাই ব্যবহার হবে।
+
+## মূল নীতি (ভাঙা যাবে না)
+
+1. **যন্ত্রের মাপা সত্য আর মানুষের লেখা আলাদা।** যন্ত্র যা মাপে (hash, মাপ, রঙ) তা admin বদলাতে পারবে না। মানুষ যা লেখে (alt, title) তা যন্ত্র মুছতে পারবে না।
+2. **GPS কখনো public ফাইলে যাবে না, database-এও রাখা হবে না।** Upload-এর সময় EXIF পড়ে orientation ঠিক করে, তারপর public copy থেকে সব EXIF/GPS strip। শুধু `gps_removed = true` এই হিসাবটা থাকবে, coordinate না।
+3. **Zombie-র সই নামফলক, তালা না।** XMP-তে সই বসবে (নিচে), কিন্তু চুরি ঠেকানোর আসল কাজ watermark + hash-এর। সই মুছে ফেলা যায় — এই সত্য ধরে design, সইকে প্রমাণ বলে দাবি করা যাবে না।
+4. **এক ছবি, এক media row।** একই ছবি library-তে আর product-এ আলাদা copy হবে না; product শুধু media row-কে নির্দেশ করবে।
+
+## ১. Library upload-এ যা যা সংরক্ষণ হবে — `media_items`-এ নতুন column
+
+Migration দিয়ে যোগ করো (সব nullable/default, পুরনো row ভাঙবে না):
+
+| Column | কী | কী কাজে |
+|---|---|---|
+| `phash` string(16) index | perceptual hash (dHash/aHash) | একই ছবি resize/crop করে আবার upload হলে ধরা; duplicate সতর্কতা |
+| `dominant_color` string(7) | প্রধান রঙ `#rrggbb` | placeholder background, রঙ দিয়ে search/filter |
+| `palette` json | ৪–৬টা প্রধান রঙ | design মেলানো, &quot;এই রঙের ছবি&quot; খোঁজা |
+| `blur_score` float nullable | ঝাপসা মাপ (Laplacian variance জাতীয়) | ঝাপসা ছবি upload-এ সতর্কতা, admin-কে বলা |
+| `aspect_ratio` string(12) | যেমন `4:3`, `1:1`, `9:16` | কোন জায়গায় (slider/card/reels) বসবে তা আগেই জানা |
+| `orientation` tinyint | EXIF orientation ঠিক করা হয়েছে কিনা তার হিসাব | উল্টা ছবি সমস্যা debug |
+| `exif_stripped_at` timestamp nullable | public copy strip-এর সময় | প্রমাণ যে GPS গেছে |
+| `gps_present` boolean default false | আসল ফাইলে GPS ছিল কিনা (coordinate না) | privacy audit |
+| `xmp_signed_at` timestamp nullable | সই বসানোর সময় | কোন ফাইলে সই আছে জানা |
+| `derivative_of_id` bigint nullable index | এই row কোন আসল ছবির derivative | watermark/bg-removed/webp/thumb-এর বংশ |
+| `variant` string(20) default `original` | `original` / `watermarked` / `bg_removed` / `webp` / `thumb` | কোনটা কোন রূপ |
+| `metadata` json nullable | যন্ত্রের মাপা বাকি হিসাব, `metadata_version` সহ | পরে নতুন মাপ যোগ হলে schema না ভেঙে |
+| `metadata_version` smallint default 1 | কোন নিয়মে মাপা | পুরনো row re-extract দরকার কিনা বোঝা |
+| `extracted_at` timestamp nullable | শেষ মাপার সময় | backfill হিসাব |
+
+নিয়ম:
+- সব মাপ **PHP দিয়েই** (GD/Imagick যা project-এ ইতিমধ্যে আছে), কোনো model/AI না, কোনো বাইরের API না।
+- মাপা ব্যর্থ হলে upload আটকাবে না; column null থাকবে, log-এ কারণ। মিথ্যা মান বসানো যাবে না।
+- `hash` (SHA-256) আগের মতোই; একই hash আবার এলে নতুন row না বানিয়ে পুরনোটা ফেরত দেবে কিনা — **বর্তমান আচরণ আগে দেখে report, বদলানোর আগে অনুমতি**।
+
+## ২. Zombie-র সই — XMP-তে
+
+Public copy-তে (JPEG/WebP/PNG যেখানে সমর্থন আছে) XMP packet-এ বসবে:
+
+- `dc:creator` = দোকানের নাম (database থেকে, hardcode না)
+- `xmp:CreatorTool` = `ZombieCoder Z Evo`
+- `photoshop:Credit` = দোকানের নাম
+- Custom namespace-এ: `zombie:media_id`, `zombie:sha256` (আসল ফাইলের hash), `zombie:signed_at`
+
+নিয়ম:
+- সই বসাতে গিয়ে ছবি নষ্ট হলে সই বাদ, ছবি ঠিক থাকবে; ব্যর্থতা log, success দাবি না।
+- সইতে কোনো গোপন তথ্য না — media_id আর hash ছাড়া কিছু না। Customer-এর তথ্য, server path, API key কখনো না।
+- Admin setting-এ on/off; default on কিনা Sahon ঠিক করবে — agent নিজে ঠিক করবে না, প্রশ্ন রেখে যাবে।
+
+## ৩. Product upload-এ যা হবে — `productimages`-এ নতুন column
+
+| Column | কী | কী কাজে |
+|---|---|---|
+| `media_item_id` bigint nullable index | কোন media row | library আর product এক ছবি; alt/metadata এক জায়গায় |
+| `alt_text` string nullable | এই product-এর জন্য আলাদা alt (override) | একই ছবি দুই product-এ ভিন্ন alt হতে পারে |
+| `sort_order` int default 0 | gallery ক্রম | admin টেনে সাজালে থাকে |
+| `is_primary` boolean default false | প্রধান ছবি | card/OG-তে কোনটা যাবে |
+
+নিয়ম:
+- পুরনো `image` column মুছবে না; backfill-এ path মিলিয়ে `media_item_id` বসাবে, না মিললে null + report-এ তালিকা। চুপচাপ বাদ না।
+- Alt দেখানোর ক্রম: `productimages.alt_text` → `media_items.alt_text` → product নাম দিয়ে auto (শেষ আশ্রয়, আর সেটা auto বলে admin panel-এ চিহ্নিত)।
+- Product save-এর সময় নতুন ছবি এলে আগে library-তে row, তারপর product-এ যোগ — উল্টোটা না।
+
+## ৪. SEO — যা অটো হবে, যা হবে না
+
+- OG image = primary ছবির watermarked/webp variant; `seo_meta_tags.og_image`-এ path, নতুন টেবিল না।
+- Canonical-এ query string থাকলে strip — **আগে বর্তমান SeoResolver-এর আচরণ দেখে report**, তারপর বদল।
+- Alt/title auto-draft হতে পারে (product নাম + category), কিন্তু admin-এর চোখের সামনে, Apply ছাড়া publish না। Auto লেখা আর মানুষের লেখা panel-এ আলাদা চিহ্নে।
+- Image sitemap-এ primary + gallery ছবি, alt সহ।
+
+## ৫. Backfill (পুরনো ছবি)
+
+- Artisan command: একবারে নির্দিষ্ট সংখ্যা (যেমন ২০০) করে, resumable, `--dry-run` আগে।
+- পুরনো ফাইলে GPS থাকলে strip করে `gps_present`/`exif_stripped_at` বসাবে — **আসল ফাইল বদলানোর আগে dry-run report Sahon-কে দেখাবে**।
+- ব্যর্থ ফাইলের তালিকা আলাদা, গোনা সংখ্যা report-এ: মোট / সফল / ব্যর্থ / বাদ।
+
+## প্রমাণ (সব screenshot/log সহ, দাবি শুধু মুখে না)
+
+1. GPS-ওয়ালা ছবি upload → public ফাইলে EXIF/GPS নেই (exiftool বা PHP দিয়ে পড়ে দেখাও), `gps_present=1`, `exif_stripped_at` বসেছে।
+2. একই ছবি আবার upload → hash মিল ধরা পড়েছে, আচরণ যা ঠিক হয়েছে তাই।
+3. Resize করা একই ছবি → `phash` কাছাকাছি, duplicate সতর্কতা।
+4. XMP সই পড়ে দেখাও (media_id, sha256 মিলছে), setting off করলে সই বসে না।
+5. Product-এ ছবি যোগ → `media_item_id` বসেছে, alt ক্রম ঠিক, sort বদলালে gallery বদলায়।
+6. ঝাপসা ছবি → `blur_score` কম, admin সতর্কতা; পরিষ্কার ছবিতে সতর্কতা নেই।
+7. Migration rollback চলে, পুরনো product page আগের মতোই খোলে।
+8. Backfill dry-run report: সংখ্যা মিলছে।
+
+## যা করবে না
+
+- কোনো AI/model দিয়ে metadata বানাবে না এই ধাপে।
+- GPS coordinate কোথাও সংরক্ষণ করবে না।
+- পুরনো column/table মুছবে না, route নাম/URL বদলাবে না।
+- সইকে চুরি-প্রমাণ বলে দাবি করবে না।
+- বর্তমান schema copy-র সাথে না মিললে নিজে ধরে এগোবে না — থামবে, report দেবে।
+</pre></div>
+<h2>Earning Digital SMS</h2>
+<div class="card"><strong>SMS verification মূল প্রম্পট</strong><br><br><button onclick="cp(3)">Copy</button><span class="ok" id="ok3"></span><pre id="t3"># Earning Digital — SMS Verification System Prompt (2026-12-15)
+
+Copy-paste prompt for the local agent. Existing project logic stays
+exactly as it is. Nothing existing is changed.
+
+---
+
+প্রজেক্টের বিদ্যমান লজিক যেমন আছে ঠিক তেমন থাকবে, কোনো পরিবর্তন হবে না।
+Existing লজিকে কোনো হাত না দিয়ে, নতুন টেবিলে ডেটা ঢুকিয়ে নতুন
+লজিকটা apply করতে হবে।
+
+## ১. Settings-এ একটি row
+
+Settings টেবিলে একটি row যুক্ত করো: **SMS gateway active / inactive**।
+
+- Inactive থাকলে: আগে যেমন ছিল সিস্টেম তেমনই থাকবে, কোনো
+  verification logic চলবে না।
+- Active হলে: user login করার পরে নিচের verification form-এর
+  logic apply হবে।
+
+## ২. Verification logic (active থাকলে)
+
+- Login-এর পরে phone verification form আসবে (সংযুক্ত design অনুযায়ী)।
+- **১৫ দিন cache**: একবার login/verify হলে ১৫ দিন যাচাই বহাল থাকবে,
+  বারবার OTP চাইবে না। Cache/cookie-তে মেয়াদসহ রাখো, মেয়াদ শেষ হলে
+  আবার যাচাই।
+- **এক role-এ একবারই**: একজন user একটা phone number দিয়ে একবারই
+  verification করতে পারবে প্রতি role-এ। Role ভিন্ন হলে (student,
+  trainer, team leader, senior team leader ইত্যাদি) একই number আবার
+  ব্যবহার করা যাবে — student হিসেবে verify করা number trainer
+  হিসেবেও verify করা যাবে। অর্থাৎ uniqueness হবে (phone + role),
+  শুধু phone না।
+
+## ৩. আলাদা verification table
+
+নতুন একটি verification table তৈরি করো। ডেটা থাকবে user ID-র সাথে:
+user_id, role, phone, status (pending/approved/verified), OTP hash,
+OTP expiry, attempts, verified_at, cache expiry (১৫ দিন), created/updated।
+Existing কোনো table-এ হাত দেবে না।
+
+## ৪. নতুন controller + SMS gateway
+
+নতুন একটি controller তৈরি করে ভালো একটি SMS gateway যুক্ত করো।
+OTP পাঠানো, যাচাই, resend, মেয়াদ — সব এই controller-এ। OTP plain
+text-এ সংরক্ষণ না, hash করে রাখো। Rate limit রাখো: এক number-এ
+বারবার OTP পাঠিয়ে balance শেষ করা যাবে না। SMS পাঠাতে ব্যর্থ হলে
+সফল বলে দাবি করা যাবে না, status pending থাকবে।
+
+## ৫. Admin page
+
+বিদ্যমান admin layout-এর উপর ভিত্তি করে admin page তৈরি করো:
+
+- Verification-এর সব ডেটা দেখা যাবে।
+- Phone number দিয়ে search করে বের করা যাবে।
+- যাদের message যাবে না, admin pending থেকে approve করে দিতে পারবে।
+- Admin চাইলে কোনো number-এর verification ওখান থেকে add করে দিতে
+  পারবে; add করলে তার verification পাস হিসেবে গৃহীত হবে।
+
+## প্রমাণ
+
+- Settings inactive অবস্থায় login আগের মতোই চলে — screenshot।
+- Active করে login-এর পর verification form আসে — screenshot।
+- একই number একই role-এ দ্বিতীয়বার verify হয় না, ভিন্ন role-এ হয় —
+  দুটোই দেখাও।
+- ১৫ দিন cache: verify-এর পর আবার login-এ OTP চায় না — দেখাও।
+- Admin page: phone search, pending approve, manual add — screenshot।
+- Migration চালিয়ে নতুন table-এর column যাচাই।
+</pre></div>
+<div class="card"><strong>SMS gateway সংশোধনী v2</strong><br><br><button onclick="cp(4)">Copy</button><span class="ok" id="ok4"></span><pre id="t4"># Earning Digital SMS — সংশোধনী প্রম্পট v2 (2026-12-15)
+
+আগের দুই ফাইল (মূল প্রম্পট + gateway fix) আলাদা আলাদা দিও না।
+এইটাই একমাত্র সংশোধনী। নতুন করে কিছু বানাবে না — যা বানানো
+হইছে, আগে পড়ে মিলাবে, তারপর শুধু নিচের ফাঁকগুলা ঠিক করবে।
+
+## যা ইতিমধ্যে বানানো আছে (session ফাইল থেকে পড়া, live যাচাই হয় নাই)
+
+- `app/Services/Sms/SmsGatewayService.php` — provider তিনটা:
+  `log`, `bulksmsbd`, `generic`। BulkSMSBD endpoint
+  `https://bulksmsbd.net/api/smsapi`, params: api_key, type=text,
+  number, senderid, message। Response code 202 হইলেই ok।
+- Settings DB-তে: `sms_gateway_status`, `sms_gateway_provider`
+  (default `log`), `sms_gateway_api_key`, `sms_gateway_sender_id`,
+  `sms_gateway_url`, expiry 300s, max attempts 5, rate limit।
+- Admin page-এ API key-র input `type=&quot;text&quot;`, value-তে আসল key
+  plain দেখায়।
+
+## ফাঁদ ১ — default `log` provider-এ মিথ্যা success
+
+`log` provider OTP পাঠায় না, `storage/logs/phone-verification.log`-এ
+plain OTP লিখে `ok =&gt; true` ফেরত দেয়। Toggle on কইরা provider
+`log` থাকলে user কিছুই পাবে না, কিন্তু system বলবে পাঠানো হইছে।
+এইটা চলবে না:
+
+- `log` provider শুধু `APP_ENV=local`-এ চলবে। Local না হইলে
+  `ok =&gt; false`, error স্পষ্ট: provider configure করা হয় নাই।
+- Log-এ plain OTP/message লেখা বন্ধ। Local-এও শুধু phone-এর
+  শেষ ৪ digit আর সময়, OTP না।
+- Admin settings save-এর সময় status on + provider log হইলে
+  save আটকাবে, কারণ দেখাবে।
+
+## ফাঁদ ২ — key কোথায় থাকবে, একটাই উৎস
+
+আগের fix ফাইলে `.env` বলা হইছিল, কিন্তু বানানো হইছে settings DB
+দিয়া। দুই উৎস একসাথে চলবে না। সিদ্ধান্ত: **settings DB-ই একমাত্র
+উৎস** (client admin নিজে key বসাতে পারবে, server-এ হাত লাগবে না)।
+`.env`-এ SMS key রাখা/পড়া যাবে না।
+
+- Admin page-এ key কখনো plain দেখাবে না: input `type=&quot;password&quot;`,
+  value খালি, placeholder-এ শুধু &quot;সেট করা আছে / সেট করা নাই&quot;।
+- Key field খালি রাইখা save করলে আগের key অপরিবর্তিত থাকবে —
+  খালি বা `0` দিয়া মুইছা ফেলা যাবে না। নতুন key দিলেই বদলাবে।
+- Page source / screenshot-এ key দেখা গেলে fail।
+
+## ফাঁদ ৩ — 202 মানে submitted, delivered না
+
+- 202 = gateway গ্রহণ করছে। User-রে &quot;পৌঁছেছে&quot; বলা যাবে না,
+  status pending থাকবে যতক্ষণ OTP verify না হয়।
+- ভুল key / balance শেষ / ভুল number — gateway-র response code
+  log-এ থাকবে (key আর OTP বাদে), status pending, success দাবি না।
+
+## প্রমাণ (প্রতিটার screenshot/output, দাবি না)
+
+1. Status on + provider log (local ছাড়া) save আটকায় — দেখাও।
+2. ভুল key দিয়া OTP পাঠাইলে pending থাকে, success বলে না — দেখাও।
+3. আসল key + sender ID দিয়া নিজের নম্বরে OTP পৌঁছায় — screenshot।
+4. Admin page খুললে key plain দেখা যায় না, খালি রাইখা save করলে
+   key মুছে না — দুইটাই দেখাও।
+5. Log ফাইলে plain OTP নাই — grep output (OTP-র মান না, &quot;নাই&quot; প্রমাণ)।
+6. আগের প্রমাণগুলা আগের মতোই: inactive-এ login আগের মতো,
+   একই number একই role-এ দ্বিতীয়বার হয় না, ভিন্ন role-এ হয়,
+   ১৫ দিন cache-এ আবার OTP চায় না।
+
+Live server-এ হাত না। Existing login logic-এ হাত না।
+</pre></div>
+<h2>Plugin / MCP</h2>
+<div class="card"><strong>Duplicate MCP server fix</strong><br><br><button onclick="cp(5)">Copy</button><span class="ok" id="ok5"></span><pre id="t5"># MCP সার্ভার জমে যাওয়া — এজেন্টকে copy-paste প্রম্পট (2026-12-15)
+
+নিচের অংশটা হুবহু কপি কইরা এজেন্টকে দাও। উপরের এই লাইনটা দিও না।
+
+---
+
+তুই আগে শুধু তদন্ত করবি (dry-run / read-only), প্রমাণ ছাড়া কিছু বদলাবি না, কিছু মারবি না।
+
+ঘটনা (আমার নিজের ps আউটপুট, 2026-12-15 রাত ~03:06):
+- `~/.opencode/mcp/`-এর সার্ভার মোট ৯টা প্রসেস জমছিল।
+- 02:39-এর সেট: public-api দুইবার, cdp, code-intel, image-brand — মোট ৫টা।
+- 02:48-এর সেট: cdp, code-intel, image-brand, public-api — মোট ৪টা।
+- সবগুলার tty `?`, stat `Ssl`। RSS যোগ কইরা মোট ৪৭৩,৩২৮ KB, মানে প্রায় ৪৬২ MB RAM।
+- আমি নিজে `pkill -f &quot;.opencode/mcp/&quot;` দিয়া মারছি। ওইটা সমাধান না, ওইটা ঝাড়ু।
+
+তোর তদন্তে এই প্রশ্নগুলার উত্তর প্রমাণসহ দিবি:
+
+১. মালিক কে: প্রতিটা সার্ভারের ppid, pgid, session id কত? parent বাঁইচা আছে, নাকি ppid 1 হইয়া orphan হইছে?
+   কমান্ড: `ps -eo pid,ppid,pgid,sess,tty,stat,lstart,rss,cmd | grep -E &quot;opencode/mcp|opencode&quot; | grep -v grep`
+   আর `pstree -aps &lt;pid&gt;` একটা সার্ভারের জন্য।
+
+২. public-api 02:39-এ দুইবার কেন? opencode config-এ mcp entry duplicate আছে কিনা দেখ।
+   plugin installer auto-register করে — সে কি প্রতিবার নতুন entry যোগ করে, পুরানটা চেক না কইরা?
+   config ফাইলে প্রতিটা সার্ভারের নাম কয়বার আছে গুইনা দেখা।
+
+৩. সেশন বন্ধ হইলে সার্ভার মরে না কেন? MCP stdio সার্ভারের নিয়ম: parent মরলে stdin বন্ধ হয়,
+   সার্ভারের নিজের exit করা উচিত। প্রতিটা server.mjs-এ stdin close / end / SIGTERM handler আছে কিনা
+   file:line দিয়া দেখা। handler না থাকলে ওইটাই মূল কারণ — আগে ওইটা ঠিক করবি।
+
+৪. দুইটা সেশন একসাথে চললে দুই সেট সার্ভার থাকা বৈধ — stdio pipe প্রতিটা সেশনের আলাদা।
+   তাই &quot;একটাই থাকবে&quot; singleton বসাবি না। সমস্যা শুধু orphan: যার parent মইরা গেছে।
+   এই পার্থক্যটা তোর সমাধানে থাকতে হইব, নাইলে চলতি সেশনের সার্ভার মাইরা কাজ ভাঙবি।
+
+সমাধান এই ক্রমে, একটা শেষ কইরা প্রমাণ, তারপর পরেরটা:
+
+ক. server.mjs-গুলাতে stdin বন্ধ হইলে আর SIGTERM পাইলে পরিষ্কার exit। এটাই আসল ওষুধ।
+খ. config-এ duplicate entry থাকলে installer-এ check-before-add: একই নাম থাকলে আবার যোগ না।
+গ. plugin-এ session শুরুর সময় orphan reaper: শুধু সেই প্রসেস মারবে যার cmdline হুবহু
+   `~/.opencode/mcp/&lt;name&gt;/server.mjs`, ppid == 1, আর বয়স অন্তত ৬০ সেকেন্ড।
+   প্রতিটা reap log-এ লিখবে: pid, নাম, বয়স, RSS। broad pkill pattern কোডে থাকবে না।
+
+প্রমাণের তালিকা (PASS/FAIL, আসল আউটপুটসহ):
+১. সেশন খোলার আগে count, খোলার পরে count, বন্ধের ১০ সেকেন্ড পরে count — বন্ধের পর আগের সংখ্যায় ফিরতে হইব।
+২. দুই সেশন একসাথে খুইলা একটা বন্ধ কর: অন্য সেশনে tool call চলতে হইব, তার সার্ভার মরবে না।
+৩. parent-কে kill -9 কর: সার্ভারগুলা ১০ সেকেন্ডের মধ্যে নিজে exit করবে, orphan থাকবে না।
+৪. RAM হিসাব: আগে/পরে RSS যোগফল।
+৫. config-এ প্রতিটা সার্ভারের entry ঠিক একটা কইরা।
+
+থামার নিয়ম:
+- `node start.js --start-all` (gateway) প্রসেসে হাত দিবি না, ওইটা আলাদা জিনিস।
+- চলতি সেশনের সার্ভার মারবি না। সন্দেহ হইলে থামবি, জিগাইবি।
+- config বদলানোর আগে backup নিবি, backup-এর path report-এ দিবি।
+- প্রমাণ ছাড়া &quot;ঠিক হইছে&quot; কইবি না। কোনটা NOT_TESTED, হুবহু লিখবি।
+</pre></div>
+<h2>Rasel Project</h2>
+<div class="card"><strong>DB fix, no migration</strong><br><br><button onclick="cp(6)">Copy</button><span class="ok" id="ok6"></span><pre id="t6"># Rasel project — DB fix, migration ছাড়া (agent prompt, 2026-12-15)
+
+নিচের অংশটা copy করে local agent-কে দাও।
+
+---
+
+মাইগ্রেশন করা যাবে না, মাইগ্রেশন করতে অনেক সময় লাগবে — এই সিদ্ধান্ত বদলাবি না।
+Laravel version আপডেটও করবি না। শুধু local database connection ঠিক কর।
+
+## যা আগেই প্রমাণিত, আবার খুঁজবি না
+
+- Laravel `9.52.24`, এটাই শেষ 9.x। PHP `8.4.28`।
+- `composer update --dry-run` = Nothing to modify। অর্থাৎ বর্তমান
+  constraint-এর ভিতরে কম সময়ে নিরাপদে করার মতো version update নাই।
+  Fix সব major upgrade-এ, সেটা এখন হবে না।
+- `composer audit` = 41 advisories (framework 37, carbon 2, predis 2)।
+  এগুলো এখন বন্ধ হচ্ছে না, এই সত্য লুকাবি না। Local-এ চালা, public-এ
+  expose করিস না।
+- App boot করে, `route:list` 1191 line। HTTP 500-এর কারণ log-এ প্রমাণিত:
+  `SQLSTATE[HY000] [1045] Access denied for user &#x27;root&#x27;@&#x27;localhost&#x27;`।
+- কোনো package বদলানো হয় নাই, lock file অপরিবর্তিত।
+
+## মূল যুক্তি, আগে বুঝ
+
+Server থেকে download করা database import করলে tables আর data আসে,
+MySQL user, password, grant আসে না। তাই import ঠিক থাকলেও `.env`-এর
+user/password local MySQL-এ না মিললে 1045 আসবেই। Database &quot;পাচ্ছে না&quot;
+মানে বেশিরভাগ ক্ষেত্রে এই credential/host/grant mismatch, import নষ্ট না।
+
+## ধাপ ১ — শুধু পড়, কিছু বদলাবি না
+
+1. `.env`-এ `DB_CONNECTION, DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME`
+   আছে কিনা আর মানগুলো দেখ। `DB_PASSWORD` কখনো print করবি না, শুধু
+   আছে/নাই আর length।
+2. `bootstrap/cache/config.php` আছে কিনা দেখ। থাকলে `.env` বদলালেও
+   পুরান config চলতে পারে — এইটা মাথায় রাখ।
+3. Local MySQL চলছে কিনা দেখ। তারপর admin হিসেবে শুধু এইটুকু যাচাই কর:
+   import করা database-এর নাম হুবহু কী, ওই database-এ table কয়টা,
+   `.env`-এর username local MySQL-এ আছে কিনা, থাকলে ওই database-এ
+   grant আছে কিনা। Personal data print করবি না, শুধু count।
+4. Error-এর ধরন আলাদা কর:
+   - `1045 Access denied` = user/password/host/grant সমস্যা।
+   - `1049 Unknown database` = database নাম মিলে নাই।
+   - `2002 Connection refused / socket` = MySQL বন্ধ অথবা host ভুল
+     (`localhost` socket ধরে, `127.0.0.1` TCP ধরে — দুইটা এক না)।
+
+## ধাপ ২ — local-এই ঠিক কর, live server-এ হাত না
+
+1. `.env`-এর backup নে আগে। Live server-এর credential বদলাবি না,
+   root password reset করবি না।
+2. Import করা database নামের সাথে `.env`-এর `DB_DATABASE` না মিললে
+   local `.env` import করা নামে মিলা। Database rename করবি না।
+3. ওই একটা database-এর জন্যই আলাদা local MySQL user বানা, শুধু ওই
+   database-এ grant দে। তারপর local `.env`-এ সেই username/password বসা।
+   Password chat/log/report-এ লিখবি না।
+4. Config cache থাকলে clear কর। তারপর server আবার চালা।
+
+## ধাপ ৩ — প্রমাণ, দাবি না
+
+সবগুলা output সহ দেখাবি:
+
+- `php artisan about` — Laravel 9.52.24।
+- Database-এ `SELECT 1` চলে, table count, একটা পরিচিত table-এর row count
+  (data না, শুধু সংখ্যা)।
+- Homepage-এ HTTP status 500 না।
+- Log-এ নতুন `ERROR` line আসে নাই।
+- `composer.lock` hash আগের মতোই, কোনো package বদলায় নাই।
+
+## থামার নিয়ম
+
+- Table count 0 হইলে বা import অসম্পূর্ণ হইলে থাম, report কর। নিজে
+  আবার import চালাবি না।
+- Sudo/root password লাগলে থাম, আমাকে জিগা। Guess করবি না।
+- Migration, composer update, package change — একটাও না।
+- বড় log, পুরা `composer show`, Laravel docs আবার fetch করবি না।
+  Output ছোট রাখ, দরকারি line-টুকুই নে। আগের session-এ input token
+  ১৪ লাখের বেশি গেছে, ওই অপচয় আবার না।
+</pre></div>
+<script>function cp(i){navigator.clipboard.writeText(document.getElementById("t"+i).innerText).then(()=>{document.getElementById("ok"+i).textContent="Copied"})}</script></body></html>
